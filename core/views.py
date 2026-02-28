@@ -1,0 +1,111 @@
+from rest_framework import status
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
+from drf_spectacular.utils import extend_schema
+
+from .models import IntakeData
+from .serializers import (
+    IntakeDataSerializer,
+    IntakeSubmitSerializer,
+    IntakeResponseSerializer,
+)
+from .services import determine_recommended_integrations, estimate_compliance_effort
+
+
+class IntakeView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    @extend_schema(
+        request=IntakeSubmitSerializer,
+        responses={201: IntakeResponseSerializer},
+        description="Submit intake form data"
+    )
+    def post(self, request):
+        serializer = IntakeSubmitSerializer(data=request.data)
+        serializer.validate(request.data)
+        
+        if not serializer.is_valid():
+            return Response(
+                {
+                    'error': 'validation_error',
+                    'message': 'Invalid intake data',
+                    'details': serializer.errors
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
+        data = serializer.validated_data
+        company = request.user.company
+        
+        if not company:
+            return Response(
+                {
+                    'error': 'validation_error',
+                    'message': 'User is not associated with a company'
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
+        recommended = determine_recommended_integrations(data)
+        estimates = estimate_compliance_effort(data)
+        
+        intake, created = IntakeData.objects.update_or_create(
+            company=company,
+            defaults={
+                'company_info': data.get('company_info', {}),
+                'technical_infrastructure': data.get('technical_infrastructure', {}),
+                'data_handling': data.get('data_handling', {}),
+                'security_posture': data.get('security_posture', {}),
+                'access_control': data.get('access_control', {}),
+                'vendor_management': data.get('vendor_management', {}),
+                'business_continuity': data.get('business_continuity', {}),
+                'soc2_type': data.get('soc2_type', 'type1'),
+                'trust_service_criteria': data.get('trust_service_criteria', ['security']),
+                'target_completion_date': data.get('target_completion_date'),
+                'recommended_integrations': recommended,
+                'estimated_sprints': estimates['estimated_sprints'],
+                'estimated_controls': estimates['estimated_controls'],
+            }
+        )
+        
+        response_data = {
+            'id': intake.id,
+            'company_id': company.id,
+            'recommended_integrations': recommended,
+            'estimated_sprints': estimates['estimated_sprints'],
+            'estimated_controls': estimates['estimated_controls'],
+            'created_at': intake.created_at,
+        }
+        
+        return Response(response_data, status=status.HTTP_201_CREATED)
+
+    @extend_schema(
+        responses={200: IntakeDataSerializer},
+        description="Get current intake data for the authenticated user's company"
+    )
+    def get(self, request):
+        company = request.user.company
+        
+        if not company:
+            return Response(
+                {
+                    'error': 'not_found',
+                    'message': 'User is not associated with a company'
+                },
+                status=status.HTTP_404_NOT_FOUND
+            )
+        
+        try:
+            intake = IntakeData.objects.get(company=company)
+        except IntakeData.DoesNotExist:
+            return Response(
+                {
+                    'error': 'not_found',
+                    'message': 'No intake data found for this company'
+                },
+                status=status.HTTP_404_NOT_FOUND
+            )
+        
+        serializer = IntakeDataSerializer(intake)
+        return Response(serializer.data)

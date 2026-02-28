@@ -1,0 +1,218 @@
+[
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "aws-s3-encryption",
+    "fields": {
+      "integration": "aws",
+      "name": "S3 Bucket Encryption",
+      "description": "Verify all S3 buckets have server-side encryption enabled",
+      "control_ids": ["CC6.1", "CC6.7"],
+      "check_function": "checks.aws.check_s3_encryption",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "aws-iam-mfa",
+    "fields": {
+      "integration": "aws",
+      "name": "IAM User MFA",
+      "description": "Verify all IAM users have MFA enabled",
+      "control_ids": ["CC6.1", "CC6.2"],
+      "check_function": "checks.aws.check_iam_mfa",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "aws-cloudtrail-enabled",
+    "fields": {
+      "integration": "aws",
+      "name": "CloudTrail Logging",
+      "description": "Verify CloudTrail is enabled for all regions",
+      "control_ids": ["CC7.2", "CC7.3"],
+      "check_function": "checks.aws.check_cloudtrail",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "aws-rds-encryption",
+    "fields": {
+      "integration": "aws",
+      "name": "RDS Encryption",
+      "description": "Verify all RDS instances have encryption at rest enabled",
+      "control_ids": ["CC6.1", "CC6.7"],
+      "check_function": "checks.aws.check_rds_encryption",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "aws-vpc-flow-logs",
+    "fields": {
+      "integration": "aws",
+      "name": "VPC Flow Logs",
+      "description": "Verify VPC flow logs are enabled for network monitoring",
+      "control_ids": ["CC7.2"],
+      "check_function": "checks.aws.check_vpc_flow_logs",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "github-branch-protection",
+    "fields": {
+      "integration": "github",
+      "name": "Branch Protection",
+      "description": "Verify branch protection rules are enabled on main branches",
+      "control_ids": ["CC8.1"],
+      "check_function": "checks.github.check_branch_protection",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "github-code-review",
+    "fields": {
+      "integration": "github",
+      "name": "Code Review Requirements",
+      "description": "Verify pull requests require code review before merging",
+      "control_ids": ["CC8.1"],
+      "check_function": "checks.github.check_code_review",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "github-2fa-org",
+    "fields": {
+      "integration": "github",
+      "name": "Organization 2FA",
+      "description": "Verify 2FA is required for all organization members",
+      "control_ids": ["CC6.1", "CC6.2"],
+      "check_function": "checks.github.check_org_2fa",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "github-secret-scanning",
+    "fields": {
+      "integration": "github",
+      "name": "Secret Scanning",
+      "description": "Verify secret scanning is enabled for repositories",
+      "control_ids": ["CC6.1"],
+      "check_function": "checks.github.check_secret_scanning",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "okta-mfa-policy",
+    "fields": {
+      "integration": "okta",
+      "name": "MFA Policy",
+      "description": "Verify MFA is required for all users",
+      "control_ids": ["CC6.1", "CC6.2"],
+      "check_function": "checks.okta.check_mfa_policy",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "okta-password-policy",
+    "fields": {
+      "integration": "okta",
+      "name": "Password Policy",
+      "description": "Verify password policy meets security requirements",
+      "control_ids": ["CC6.1"],
+      "check_function": "checks.okta.check_password_policy",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "okta-session-timeout",
+    "fields": {
+      "integration": "okta",
+      "name": "Session Timeout",
+      "description": "Verify session timeout is configured appropriately",
+      "control_ids": ["CC6.1"],
+      "check_function": "checks.okta.check_session_timeout",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "gcp-iam-audit",
+    "fields": {
+      "integration": "gcp",
+      "name": "IAM Audit Logging",
+      "description": "Verify IAM audit logging is enabled",
+      "control_ids": ["CC7.2", "CC7.3"],
+      "check_function": "checks.gcp.check_iam_audit",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "gcp-storage-encryption",
+    "fields": {
+      "integration": "gcp",
+      "name": "Cloud Storage Encryption",
+      "description": "Verify all Cloud Storage buckets have encryption enabled",
+      "control_ids": ["CC6.1", "CC6.7"],
+      "check_function": "checks.gcp.check_storage_encryption",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "slack-workspace-2fa",
+    "fields": {
+      "integration": "slack",
+      "name": "Workspace 2FA",
+      "description": "Verify 2FA is required for all workspace members",
+      "control_ids": ["CC6.1", "CC6.2"],
+      "check_function": "checks.slack.check_workspace_2fa",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "datadog-alerting",
+    "fields": {
+      "integration": "datadog",
+      "name": "Alerting Configuration",
+      "description": "Verify monitoring alerts are configured for critical services",
+      "control_ids": ["CC7.2"],
+      "check_function": "checks.datadog.check_alerting",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "github-actions-secrets",
+    "fields": {
+      "integration": "github_actions",
+      "name": "Secrets Management",
+      "description": "Verify secrets are properly managed in GitHub Actions",
+      "control_ids": ["CC6.1"],
+      "check_function": "checks.github_actions.check_secrets",
+      "is_active": true
+    }
+  },
+  {
+    "model": "compliance.compliancecheck",
+    "pk": "github-actions-permissions",
+    "fields": {
+      "integration": "github_actions",
+      "name": "Workflow Permissions",
+      "description": "Verify workflow permissions follow least privilege principle",
+      "control_ids": ["CC6.3"],
+      "check_function": "checks.github_actions.check_permissions",
+      "is_active": true
+    }
+  }
+]

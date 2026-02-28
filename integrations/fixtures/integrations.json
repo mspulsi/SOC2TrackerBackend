@@ -1,0 +1,716 @@
+[
+  {
+    "model": "integrations.integration",
+    "pk": "aws",
+    "fields": {
+      "name": "Amazon Web Services",
+      "description": "Connect via IAM role to assess EC2, S3, RDS, IAM policies, CloudTrail, and more",
+      "category": "cloud_provider",
+      "required_scopes": ["SecurityAudit", "ViewOnlyAccess"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "role_arn",
+            "label": "IAM Role ARN",
+            "type": "text",
+            "placeholder": "arn:aws:iam::123456789012:role/SOC2TrackerRole",
+            "help_text": "Create a cross-account IAM role with SecurityAudit policy",
+            "required": true
+          },
+          {
+            "key": "external_id",
+            "label": "External ID",
+            "type": "text",
+            "placeholder": "soc2-tracker-external-id",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "gcp",
+    "fields": {
+      "name": "Google Cloud Platform",
+      "description": "Connect via service account to assess Compute Engine, Cloud Storage, IAM, and more",
+      "category": "cloud_provider",
+      "required_scopes": ["roles/viewer", "roles/iam.securityReviewer"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "service_account_json",
+            "label": "Service Account JSON",
+            "type": "textarea",
+            "placeholder": "{\"type\": \"service_account\", ...}",
+            "help_text": "Paste the full service account JSON key",
+            "required": true
+          },
+          {
+            "key": "project_id",
+            "label": "Project ID",
+            "type": "text",
+            "placeholder": "my-project-123",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "azure",
+    "fields": {
+      "name": "Microsoft Azure",
+      "description": "Connect via service principal to assess VMs, Storage, Azure AD, and more",
+      "category": "cloud_provider",
+      "required_scopes": ["Reader", "Security Reader"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "tenant_id",
+            "label": "Tenant ID",
+            "type": "text",
+            "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "required": true
+          },
+          {
+            "key": "client_id",
+            "label": "Client ID",
+            "type": "text",
+            "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "required": true
+          },
+          {
+            "key": "client_secret",
+            "label": "Client Secret",
+            "type": "password",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "digitalocean",
+    "fields": {
+      "name": "DigitalOcean",
+      "description": "Connect to assess Droplets, Spaces, and Kubernetes clusters",
+      "category": "cloud_provider",
+      "required_scopes": ["read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "api_token",
+            "label": "API Token",
+            "type": "password",
+            "help_text": "Generate a read-only API token from DigitalOcean",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "heroku",
+    "fields": {
+      "name": "Heroku",
+      "description": "Connect to assess apps, add-ons, and team settings",
+      "category": "cloud_provider",
+      "required_scopes": ["read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "api_key",
+            "label": "API Key",
+            "type": "password",
+            "help_text": "Find your API key in Heroku account settings",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "vercel",
+    "fields": {
+      "name": "Vercel",
+      "description": "Connect to assess projects, deployments, and team settings",
+      "category": "cloud_provider",
+      "required_scopes": ["read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "access_token",
+            "label": "Access Token",
+            "type": "password",
+            "help_text": "Generate an access token from Vercel settings",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "okta",
+    "fields": {
+      "name": "Okta",
+      "description": "Connect to assess SSO configuration, MFA policies, and user access",
+      "category": "identity_provider",
+      "required_scopes": ["okta.users.read", "okta.groups.read", "okta.policies.read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "domain",
+            "label": "Okta Domain",
+            "type": "text",
+            "placeholder": "your-domain.okta.com",
+            "required": true
+          },
+          {
+            "key": "api_token",
+            "label": "API Token",
+            "type": "password",
+            "help_text": "Create an API token with read-only permissions",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "azure_ad",
+    "fields": {
+      "name": "Azure Active Directory",
+      "description": "Connect to assess user management, groups, and conditional access policies",
+      "category": "identity_provider",
+      "required_scopes": ["User.Read.All", "Group.Read.All", "Policy.Read.All"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "tenant_id",
+            "label": "Tenant ID",
+            "type": "text",
+            "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "required": true
+          },
+          {
+            "key": "client_id",
+            "label": "Client ID",
+            "type": "text",
+            "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "required": true
+          },
+          {
+            "key": "client_secret",
+            "label": "Client Secret",
+            "type": "password",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "google_workspace",
+    "fields": {
+      "name": "Google Workspace",
+      "description": "Connect to assess user management, groups, and security settings",
+      "category": "identity_provider",
+      "required_scopes": ["admin.directory.user.readonly", "admin.directory.group.readonly"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "service_account_json",
+            "label": "Service Account JSON",
+            "type": "textarea",
+            "help_text": "Service account with domain-wide delegation",
+            "required": true
+          },
+          {
+            "key": "admin_email",
+            "label": "Admin Email",
+            "type": "email",
+            "placeholder": "admin@company.com",
+            "help_text": "Email of a Google Workspace admin",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "onelogin",
+    "fields": {
+      "name": "OneLogin",
+      "description": "Connect to assess SSO configuration, MFA policies, and user access",
+      "category": "identity_provider",
+      "required_scopes": ["Read users", "Read groups"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "client_id",
+            "label": "Client ID",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "client_secret",
+            "label": "Client Secret",
+            "type": "password",
+            "required": true
+          },
+          {
+            "key": "subdomain",
+            "label": "Subdomain",
+            "type": "text",
+            "placeholder": "your-company",
+            "help_text": "Your OneLogin subdomain (e.g., your-company.onelogin.com)",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "github",
+    "fields": {
+      "name": "GitHub",
+      "description": "Assess branch protection, code review requirements, and access controls",
+      "category": "source_control",
+      "required_scopes": ["repo", "read:org", "admin:org_hook"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "access_token",
+            "label": "Personal Access Token",
+            "type": "password",
+            "help_text": "Create a PAT with repo and read:org scopes",
+            "required": true
+          },
+          {
+            "key": "organization",
+            "label": "Organization",
+            "type": "text",
+            "placeholder": "my-org",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "gitlab",
+    "fields": {
+      "name": "GitLab",
+      "description": "Assess merge request approvals, protected branches, and access controls",
+      "category": "source_control",
+      "required_scopes": ["read_api", "read_repository"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "access_token",
+            "label": "Personal Access Token",
+            "type": "password",
+            "help_text": "Create a PAT with read_api scope",
+            "required": true
+          },
+          {
+            "key": "group_id",
+            "label": "Group ID",
+            "type": "text",
+            "placeholder": "12345",
+            "help_text": "The numeric ID of your GitLab group",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "bitbucket",
+    "fields": {
+      "name": "Bitbucket",
+      "description": "Assess branch permissions, pull request settings, and access controls",
+      "category": "source_control",
+      "required_scopes": ["repository:read", "account:read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "username",
+            "label": "Username",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "app_password",
+            "label": "App Password",
+            "type": "password",
+            "help_text": "Create an app password with repository read permissions",
+            "required": true
+          },
+          {
+            "key": "workspace",
+            "label": "Workspace",
+            "type": "text",
+            "placeholder": "my-workspace",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "github_actions",
+    "fields": {
+      "name": "GitHub Actions",
+      "description": "Assess CI/CD workflows, secrets management, and runner security",
+      "category": "ci_cd",
+      "required_scopes": ["repo", "workflow"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "access_token",
+            "label": "Personal Access Token",
+            "type": "password",
+            "help_text": "Create a PAT with repo and workflow scopes",
+            "required": true
+          },
+          {
+            "key": "organization",
+            "label": "Organization",
+            "type": "text",
+            "placeholder": "my-org",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "circleci",
+    "fields": {
+      "name": "CircleCI",
+      "description": "Assess CI/CD pipelines, environment variables, and security settings",
+      "category": "ci_cd",
+      "required_scopes": ["read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "api_token",
+            "label": "API Token",
+            "type": "password",
+            "help_text": "Create a personal API token in CircleCI",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "jenkins",
+    "fields": {
+      "name": "Jenkins",
+      "description": "Assess CI/CD jobs, credentials management, and security settings",
+      "category": "ci_cd",
+      "required_scopes": ["Overall/Read", "Job/Read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "url",
+            "label": "Jenkins URL",
+            "type": "text",
+            "placeholder": "https://jenkins.company.com",
+            "required": true
+          },
+          {
+            "key": "username",
+            "label": "Username",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "api_token",
+            "label": "API Token",
+            "type": "password",
+            "help_text": "Generate an API token from your Jenkins user settings",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "datadog",
+    "fields": {
+      "name": "Datadog",
+      "description": "Assess monitoring coverage, alerting rules, and security monitoring",
+      "category": "monitoring",
+      "required_scopes": ["monitors_read", "dashboards_read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "api_key",
+            "label": "API Key",
+            "type": "password",
+            "required": true
+          },
+          {
+            "key": "app_key",
+            "label": "Application Key",
+            "type": "password",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "splunk",
+    "fields": {
+      "name": "Splunk",
+      "description": "Assess log management, alerting, and security monitoring",
+      "category": "monitoring",
+      "required_scopes": ["search", "list_inputs"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "host",
+            "label": "Splunk Host",
+            "type": "text",
+            "placeholder": "splunk.company.com",
+            "required": true
+          },
+          {
+            "key": "port",
+            "label": "Port",
+            "type": "text",
+            "placeholder": "8089",
+            "required": true
+          },
+          {
+            "key": "token",
+            "label": "Authentication Token",
+            "type": "password",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "pagerduty",
+    "fields": {
+      "name": "PagerDuty",
+      "description": "Assess incident management, escalation policies, and on-call schedules",
+      "category": "monitoring",
+      "required_scopes": ["read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "api_key",
+            "label": "API Key",
+            "type": "password",
+            "help_text": "Create a read-only API key in PagerDuty",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "sentry",
+    "fields": {
+      "name": "Sentry",
+      "description": "Assess error tracking coverage and alerting configuration",
+      "category": "monitoring",
+      "required_scopes": ["project:read", "org:read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "auth_token",
+            "label": "Auth Token",
+            "type": "password",
+            "help_text": "Create an auth token with project:read scope",
+            "required": true
+          },
+          {
+            "key": "organization",
+            "label": "Organization Slug",
+            "type": "text",
+            "placeholder": "my-org",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "slack",
+    "fields": {
+      "name": "Slack",
+      "description": "Assess workspace security settings and receive compliance notifications",
+      "category": "communication",
+      "required_scopes": ["channels:read", "users:read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "bot_token",
+            "label": "Bot Token",
+            "type": "password",
+            "placeholder": "xoxb-xxxxxxxxxxxx",
+            "help_text": "Create a Slack app and get the bot token",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "microsoft_teams",
+    "fields": {
+      "name": "Microsoft Teams",
+      "description": "Assess Teams security settings and receive compliance notifications",
+      "category": "communication",
+      "required_scopes": ["Team.ReadBasic.All", "Channel.ReadBasic.All"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "tenant_id",
+            "label": "Tenant ID",
+            "type": "text",
+            "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "required": true
+          },
+          {
+            "key": "client_id",
+            "label": "Client ID",
+            "type": "text",
+            "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "required": true
+          },
+          {
+            "key": "client_secret",
+            "label": "Client Secret",
+            "type": "password",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "bamboohr",
+    "fields": {
+      "name": "BambooHR",
+      "description": "Assess employee onboarding/offboarding and access management",
+      "category": "hr_system",
+      "required_scopes": ["employees:read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "subdomain",
+            "label": "Subdomain",
+            "type": "text",
+            "placeholder": "your-company",
+            "help_text": "Your BambooHR subdomain",
+            "required": true
+          },
+          {
+            "key": "api_key",
+            "label": "API Key",
+            "type": "password",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "rippling",
+    "fields": {
+      "name": "Rippling",
+      "description": "Assess employee lifecycle management and access provisioning",
+      "category": "hr_system",
+      "required_scopes": ["employees:read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "api_key",
+            "label": "API Key",
+            "type": "password",
+            "help_text": "Generate an API key from Rippling admin settings",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  },
+  {
+    "model": "integrations.integration",
+    "pk": "gusto",
+    "fields": {
+      "name": "Gusto",
+      "description": "Assess employee management and access provisioning",
+      "category": "hr_system",
+      "required_scopes": ["employees:read"],
+      "connection_config": {
+        "fields": [
+          {
+            "key": "access_token",
+            "label": "Access Token",
+            "type": "password",
+            "help_text": "OAuth access token from Gusto",
+            "required": true
+          }
+        ]
+      },
+      "is_active": true
+    }
+  }
+]
