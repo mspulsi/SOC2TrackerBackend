@@ -8,7 +8,7 @@ def determine_recommended_integrations(intake_data: Dict[str, Any]) -> List[str]
     recommended = []
     
     tech = intake_data.get('technical_infrastructure', {})
-    access = intake_data.get('access_control', {})
+    security_and_org = intake_data.get('security_and_org', {})
     
     cloud_providers = tech.get('cloud_providers', [])
     cloud_mapping = {
@@ -45,15 +45,8 @@ def determine_recommended_integrations(intake_data: Dict[str, Any]) -> List[str]
         else:
             recommended.append('circleci')
     
-    sso_provider = access.get('sso_provider', '')
-    sso_mapping = {
-        'Okta': 'okta',
-        'Azure AD': 'azure_ad',
-        'Google Workspace': 'google_workspace',
-        'OneLogin': 'onelogin',
-    }
-    if sso_provider in sso_mapping:
-        recommended.append(sso_mapping[sso_provider])
+    # Check for identity provider from current compliances or other fields
+    current_compliances = security_and_org.get('current_compliances', [])
     
     if tech.get('has_monitoring'):
         recommended.append('datadog')
@@ -63,40 +56,3 @@ def determine_recommended_integrations(intake_data: Dict[str, Any]) -> List[str]
     return list(dict.fromkeys(recommended))
 
 
-def estimate_compliance_effort(intake_data: Dict[str, Any]) -> Dict[str, int]:
-    """
-    Estimate the number of sprints and controls based on intake data.
-    """
-    base_controls = 50
-    additional_controls = 0
-    
-    tech = intake_data.get('technical_infrastructure', {})
-    security = intake_data.get('security_posture', {})
-    data = intake_data.get('data_handling', {})
-    
-    cloud_providers = tech.get('cloud_providers', [])
-    additional_controls += len(cloud_providers) * 10
-    
-    if data.get('handles_customer_pii'):
-        additional_controls += 15
-    if data.get('handles_phi'):
-        additional_controls += 20
-    if data.get('handles_payment_data'):
-        additional_controls += 15
-    
-    if not security.get('has_security_policies'):
-        additional_controls += 10
-    if not security.get('has_incident_response_plan'):
-        additional_controls += 5
-    if not security.get('has_vulnerability_management'):
-        additional_controls += 8
-    
-    total_controls = base_controls + additional_controls
-    
-    controls_per_sprint = 12
-    estimated_sprints = max(4, (total_controls + controls_per_sprint - 1) // controls_per_sprint)
-    
-    return {
-        'estimated_controls': total_controls,
-        'estimated_sprints': estimated_sprints,
-    }

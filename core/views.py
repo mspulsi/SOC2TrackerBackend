@@ -10,7 +10,8 @@ from .serializers import (
     IntakeSubmitSerializer,
     IntakeResponseSerializer,
 )
-from .services import determine_recommended_integrations, estimate_compliance_effort
+from .services import determine_recommended_integrations
+from .compliance_engine import generate_roadmap
 
 
 class IntakeView(APIView):
@@ -19,11 +20,10 @@ class IntakeView(APIView):
     @extend_schema(
         request=IntakeSubmitSerializer,
         responses={201: IntakeResponseSerializer},
-        description="Submit intake form data"
+        description="Submit intake form data and generate compliance roadmap"
     )
     def post(self, request):
         serializer = IntakeSubmitSerializer(data=request.data)
-        serializer.validate(request.data)
         
         if not serializer.is_valid():
             return Response(
@@ -47,34 +47,42 @@ class IntakeView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
         
-        recommended = determine_recommended_integrations(data)
-        estimates = estimate_compliance_effort(data)
+        # Build the full intake data dict for the compliance engine
+        intake_data = {
+            'company_info': data.get('company_info', {}),
+            'technical_infrastructure': data.get('technical_infrastructure', {}),
+            'data_handling': data.get('data_handling', {}),
+            'security_and_org': data.get('security_and_org', {}),
+            'vendor_management': data.get('vendor_management', {}),
+            'target_completion_date': str(data.get('target_completion_date')) if data.get('target_completion_date') else None,
+            'soc2_type': data.get('soc2_type', 'type1'),
+        }
+        
+        # Generate the compliance roadmap
+        roadmap = generate_roadmap(intake_data)
+        
+        # Determine recommended integrations
+        recommended = determine_recommended_integrations(intake_data)
         
         intake, created = IntakeData.objects.update_or_create(
             company=company,
             defaults={
-                'company_info': data.get('company_info', {}),
-                'technical_infrastructure': data.get('technical_infrastructure', {}),
-                'data_handling': data.get('data_handling', {}),
-                'security_posture': data.get('security_posture', {}),
-                'access_control': data.get('access_control', {}),
-                'vendor_management': data.get('vendor_management', {}),
-                'business_continuity': data.get('business_continuity', {}),
-                'soc2_type': data.get('soc2_type', 'type1'),
-                'trust_service_criteria': data.get('trust_service_criteria', ['security']),
+                'company_info': intake_data['company_info'],
+                'technical_infrastructure': intake_data['technical_infrastructure'],
+                'data_handling': intake_data['data_handling'],
+                'security_and_org': intake_data['security_and_org'],
+                'vendor_management': intake_data['vendor_management'],
+                'soc2_type': intake_data['soc2_type'],
                 'target_completion_date': data.get('target_completion_date'),
                 'recommended_integrations': recommended,
-                'estimated_sprints': estimates['estimated_sprints'],
-                'estimated_controls': estimates['estimated_controls'],
+                'roadmap': roadmap,
             }
         )
         
         response_data = {
             'id': intake.id,
             'company_id': company.id,
-            'recommended_integrations': recommended,
-            'estimated_sprints': estimates['estimated_sprints'],
-            'estimated_controls': estimates['estimated_controls'],
+            'roadmap': roadmap,
             'created_at': intake.created_at,
         }
         
@@ -82,7 +90,7 @@ class IntakeView(APIView):
 
     @extend_schema(
         responses={200: IntakeDataSerializer},
-        description="Get current intake data for the authenticated user's company"
+        description="Get current intake data and roadmap for the authenticated user's company"
     )
     def get(self, request):
         company = request.user.company
